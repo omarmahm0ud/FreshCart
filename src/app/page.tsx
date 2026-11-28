@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgePercent, Headphones, ShieldCheck, Truck, RotateCcw, Smartphone, ShoppingBag } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgePercent, Headphones, ShieldCheck, Truck, RotateCcw, ShoppingBag } from "lucide-react";
 import { ProductCard } from "@/components/products/product-card";
+import { HomeEngagementPanels } from "@/components/layout/home-engagement-panels";
 import { getPublicResource } from "@/lib/api";
 import type { Category, Product } from "@/types/catalog";
 
@@ -86,26 +87,14 @@ export default async function Home() {
         <h2 className="mb-4 border-l-[3px] border-[#16a34a] pl-2 text-lg font-bold text-slate-800">Featured <span className="text-[#16a34a]">Products</span></h2>
         {products.length ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {products.slice(0, 20).map((product) => <ProductCard key={product._id} product={product} />)}
+            {products.slice(0, 20).map((product) => <ProductCard key={product._id} product={product} variant="catalog" />)}
           </div>
         ) : (
           <div className="rounded-lg border border-dashed border-slate-200 px-5 py-10 text-center"><p className="font-semibold">Products are temporarily unavailable</p><p className="mt-1 text-sm text-slate-500">We couldn’t load the catalog right now. Please refresh in a moment.</p></div>
         )}
       </section>
 
-      <section className="mx-auto mt-10 grid max-w-[1500px] gap-3 px-4 sm:grid-cols-[1.25fr_.75fr] sm:px-6">
-        <div className="rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#f0fff7] to-[#fff5f7] p-5 sm:p-7">
-          <div className="flex items-center gap-2 text-[#16a34a]"><span className="flex size-8 items-center justify-center rounded-lg bg-[#d9fbe9]"><BadgePercent className="size-4" /></span><span className="text-[9px] font-extrabold uppercase tracking-widest">Newsletter</span></div>
-          <h2 className="mt-3 text-xl font-extrabold text-slate-900">Get the Freshest Updates <span className="text-[#16a34a]">Delivered Free</span></h2>
-          <p className="mt-1 text-[10px] text-slate-500">Weekly recipes, seasonal offers & exclusive member perks.</p>
-          <div className="mt-4 flex max-w-[500px] flex-wrap gap-2 text-[9px] font-medium text-slate-600"><span className="rounded-full bg-white px-2.5 py-1.5">✓ Fresh Picks Weekly</span><span className="rounded-full bg-white px-2.5 py-1.5">✓ Free Delivery Codes</span><span className="rounded-full bg-white px-2.5 py-1.5">✓ Member-Only Deals</span></div>
-          <div className="mt-4 flex max-w-[500px] gap-2"><input type="email" aria-label="Email address for newsletter" placeholder="you@example.com" disabled className="h-9 min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-3 text-[10px] text-slate-500" /><button type="button" disabled className="h-9 rounded-md bg-[#16a34a] px-4 text-[10px] font-bold text-white">Subscribe +</button></div>
-        </div>
-        <div className="relative overflow-hidden rounded-2xl bg-[#101d2d] p-5 text-white sm:p-6">
-          <div className="absolute -right-14 -top-20 size-56 rounded-full bg-emerald-500/10 blur-2xl" />
-          <div className="relative"><span className="inline-flex rounded-full bg-emerald-500/20 px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-emerald-300">ENJOY APP</span><h2 className="mt-3 text-lg font-extrabold">Shop Faster on Our App</h2><p className="mt-1 text-[10px] leading-relaxed text-slate-300">Shop your favorite products faster with the FreshCart mobile experience.</p><div className="mt-4 grid gap-2"><div className="flex items-center gap-2 rounded-md bg-white/10 px-3 py-2"><Smartphone className="size-4 text-white" /><span><small className="block text-[7px] text-slate-400">Download on the</small><strong className="text-[10px]">App Store</strong></span></div><div className="flex items-center gap-2 rounded-md bg-white/10 px-3 py-2"><Smartphone className="size-4 text-white" /><span><small className="block text-[7px] text-slate-400">GET IT ON</small><strong className="text-[10px]">Google Play</strong></span></div></div><p className="mt-3 text-[9px] text-amber-300">★★★★★ <span className="ml-1 text-slate-300">4.9 • 100K+ downloads</span></p></div>
-        </div>
-      </section>
+      <HomeEngagementPanels />
     </div>
   );
 }
