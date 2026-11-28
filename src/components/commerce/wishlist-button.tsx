@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { fetchWishlist } from "@/lib/store/features/wishlist/wishlist-slice";
 import { useRouter } from "next/navigation";
@@ -9,6 +10,7 @@ import { Heart } from "lucide-react";
 type Props = { productId: string; initialActive?: boolean; className?: string; label?: string };
 
 export function WishlistButton({ productId, initialActive = false, className = "", label }: Props) {
+  const { status: sessionStatus } = useSession();
   const dispatch = useAppDispatch();
   const products = useAppSelector((state) => state.wishlist.products);
   const wishlistStatus = useAppSelector((state) => state.wishlist.status);
@@ -18,10 +20,17 @@ export function WishlistButton({ productId, initialActive = false, className = "
   const router = useRouter();
 
   useEffect(() => {
-    if (wishlistStatus === "idle") void dispatch(fetchWishlist());
-  }, [dispatch, wishlistStatus]);
+    if (sessionStatus === "authenticated" && wishlistStatus === "idle") {
+      void dispatch(fetchWishlist());
+    }
+  }, [dispatch, sessionStatus, wishlistStatus]);
 
   async function toggle() {
+    if (sessionStatus !== "authenticated") {
+      router.push("/login");
+      return;
+    }
+
     setBusy(true);
     setMessage("");
     try {
@@ -50,7 +59,7 @@ export function WishlistButton({ productId, initialActive = false, className = "
 
   return (
     <span className="inline-flex flex-col items-center">
-      <button type="button" onClick={toggle} disabled={busy || wishlistStatus === "loading"} aria-label={active ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={active} title={active ? "Remove from wishlist" : "Add to wishlist"} className={className || "absolute right-5 top-5 grid size-8 place-items-center rounded-full bg-background/90 text-muted-foreground shadow-sm transition hover:text-red-500 disabled:opacity-50"}>
+      <button type="button" onClick={toggle} disabled={busy || sessionStatus === "loading" || wishlistStatus === "loading"} aria-label={active ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={active} title={active ? "Remove from wishlist" : "Add to wishlist"} className={className || "absolute right-5 top-5 grid size-8 place-items-center rounded-full bg-background/90 text-muted-foreground shadow-sm transition hover:text-red-500 disabled:opacity-50"}>
         <Heart className={`size-4 ${active ? "fill-red-500 text-red-500" : ""}`} />{label && <span>{active ? "Remove from Wishlist" : label}</span>}
       </button>
       {message && <span role="status" className="sr-only">{message}</span>}
