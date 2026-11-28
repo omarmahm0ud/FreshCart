@@ -1,0 +1,9 @@
+import * as z from "zod";
+
+export const addressSchema = z.object({
+  name: z.string().trim().min(1, "Address name is required."),
+  city: z.string().trim().min(1, "City is required."),
+  details: z.string().trim().min(1, "Street address is required."),
+  phone: z.string().trim().min(1, "Phone number is required."),
+});
+export type AddressFormValues = z.infer<typeof addressSchema>;
